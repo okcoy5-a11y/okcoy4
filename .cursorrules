@@ -1,0 +1,4 @@
+Follow AGENTS.md in the repo root.
+Project: Egypt 3D, Vite + three.js 0.160.0, plain JavaScript. Scene in src/main.js, UI in index.html and src/style.css.
+Keep mobile touch, tap-to-open landmark panel and the day/night slider working. User-facing text in Simplified Chinese.
+npm run build must pass. Pushes to main auto-deploy to https://okcoy4.vercel.app.

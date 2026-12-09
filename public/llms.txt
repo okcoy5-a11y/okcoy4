@@ -1,0 +1,20 @@
+# Egypt 3D — 吉萨金字塔群
+
+> Interactive three.js scene of the Giza plateau with day/night lighting and tap-to-read landmark info. Mobile-first. Open source, editable by any AI agent.
+
+Live: https://okcoy4.vercel.app
+Source: https://github.com/okcoy5-a11y/okcoy4
+Agent instructions: https://github.com/okcoy5-a11y/okcoy4/blob/main/AGENTS.md
+
+## How to edit this site
+- The site is built from the GitHub repo above. Edit the repo, not the deployed files.
+- Push to `main` = production deploy (about 15 seconds). Open a pull request = preview URL.
+- Browser editors: https://github.dev/okcoy5-a11y/okcoy4 and https://stackblitz.com/github/okcoy5-a11y/okcoy4
+
+## Files
+- index.html: UI skeleton (top bar, time slider, info panel, intro)
+- src/main.js: 3D scene, lighting, day/night, landmark data (DATA), click handling
+- src/style.css: UI styles
+
+## Stack
+Vite 5, three.js 0.160.0, plain JavaScript, Vercel.
