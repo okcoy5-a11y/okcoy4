@@ -1,20 +1,17 @@
-# Egypt 3D — 吉萨金字塔群
+# KHEPRI — Giza Spatial Archive
 
-> Interactive three.js scene of the Giza plateau with day/night lighting and tap-to-read landmark info. Mobile-first. Open source, editable by any AI agent.
+> A mobile-first dual 2D/3D experience: interactive three.js Giza plateau plus a linked flat museum archive using a real public-domain Egyptian artwork.
 
 Live: https://okcoy4.vercel.app
 Source: https://github.com/okcoy5-a11y/okcoy4
 Agent instructions: https://github.com/okcoy5-a11y/okcoy4/blob/main/AGENTS.md
+Asset credits: https://github.com/okcoy5-a11y/okcoy4/blob/main/ASSETS.md
 
-## How to edit this site
-- The site is built from the GitHub repo above. Edit the repo, not the deployed files.
-- Push to `main` = production deploy (about 15 seconds). Open a pull request = preview URL.
-- Browser editors: https://github.dev/okcoy5-a11y/okcoy4 and https://stackblitz.com/github/okcoy5-a11y/okcoy4
-
-## Files
-- index.html: UI skeleton (top bar, time slider, info panel, intro)
-- src/main.js: 3D scene, lighting, day/night, landmark data (DATA), click handling
-- src/style.css: UI styles
+## Experience
+- 3D scene: pyramids, Sphinx, temple, obelisks, Nile, palms, day/night light and touch controls.
+- 2D archive: Apple-style mobile cards, Hunefer papyrus image, GitHub-sourced hieroglyph SVG assets, spatial landmark index.
+- Bidirectional navigation: every 2D landmark button uses `data-cam` to drive the 3D camera; every 3D POI opens a panel that can enter the archive.
+- Mobile: one-finger orbit, pinch zoom, safe-area UI, reduced-motion support, software-WebGL budget fallback.
 
 ## Stack
 Vite 5, three.js 0.160.0, plain JavaScript, Vercel.

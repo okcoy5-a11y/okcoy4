@@ -1,74 +1,96 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#0c0a08">
-<title>Egypt 3D — 吉萨金字塔群</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="KHEPRI：可触控的吉萨 3D 场景与古埃及开放馆藏双层体验。">
+<title>KHEPRI — Giza Spatial Archive</title>
 <link rel="icon" href="data:,">
 <style>
-@font-face {
-  font-family: "SourceCodeProLocal";
-  src: url("/fonts/SourceCodePro-Medium.ttf.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
+@font-face{font-family:OrbitronLocal;src:url('/fonts/Orbitron-Variable.ttf') format('truetype');font-weight:400 900;font-display:swap}
+@font-face{font-family:SourceCodeProLocal;src:url('/fonts/SourceCodePro-Medium.ttf.woff2') format('woff2');font-weight:500;font-display:swap}
 </style>
 <link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
-<div id="loading" class="loading">正在建造吉萨高原…</div>
-<div id="app"></div>
-
-<header class="topbar">
-  <div class="brand">EGYPT <span>·</span> GIZA</div>
-  <div class="top-actions">
-    <div class="clock" id="clock">18:15 绯红日落</div>
-    <button class="dock-toggle" id="toggleDock" type="button" title="收起/展开控制栏" aria-expanded="true">隐藏面板</button>
-  </div>
+<div id="loading" class="loading"><span>INITIALIZING GIZA</span><i></i></div>
+<div id="app" aria-label="可交互吉萨三维场景"></div>
+<div class="vignette" aria-hidden="true"></div>
+<header class="nav-shell">
+  <button class="brand" data-cam="overview" type="button" aria-label="返回吉萨全景"><span class="brand-eye">𓂀</span><b>KHEPRI</b></button>
+  <div class="nav-meta"><span>GIZA PLATEAU</span><span id="clock">18:15</span></div>
+  <button id="modeToggle" class="mode-toggle" type="button" aria-expanded="false"><span class="mode-icon"></span><span id="modeLabel">ARCHIVE</span></button>
 </header>
-
-<div class="dock" id="dock">
-  <div class="dock-row dock-presets" aria-label="快捷视角与光照">
-    <button class="chip-btn" data-cam="overview" type="button">全景</button>
-    <button class="chip-btn" data-cam="sphinx" type="button">狮身人面像</button>
-    <button class="chip-btn" data-cam="khufu" type="button">胡夫</button>
-    <button class="chip-btn" data-cam="temple" type="button">神庙</button>
-    <button class="chip-btn accent" id="sunsetPreset" type="button">绯红日落</button>
-  </div>
-  <div class="dock-row dock-controls">
-    <button class="btn" id="play" type="button" title="昼夜自动循环" aria-label="昼夜自动循环">▶</button>
-    <div class="slide-wrap">
-      <label for="time">时间 · 拖动调节昼夜</label>
-      <input type="range" id="time" min="0" max="24" step="0.05" value="18.25">
+<main id="archive" class="archive" aria-hidden="true">
+  <section class="archive-hero">
+    <p class="kicker">SPATIAL ARCHIVE / 2560 BC</p>
+    <h1>触摸一座<br><span>永恒之城</span></h1>
+    <p>平面馆藏与三维地标共用同一套导航。点选壁画、符号或建筑，镜头会直接抵达对应空间。</p>
+    <button class="primary" data-close-archive data-cam="overview" type="button">进入 3D 高原 <span>↗</span></button>
+  </section>
+  <section class="archive-section" aria-labelledby="murals-title">
+    <div class="section-head"><p>01 / OPEN COLLECTION</p><h2 id="murals-title">真实古埃及图像</h2></div>
+    <div class="mural-grid">
+      <article class="mural-card mural-wide" data-cam="temple" tabindex="0">
+        <a class="mural-visual" href="https://commons.wikimedia.org/wiki/File:BD_Hunefer.jpg" target="_blank" rel="noreferrer" aria-label="查看《胡内弗亡灵书》原始馆藏页">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/d/d7/BD_Hunefer.jpg" alt="胡内弗亡灵书中的称心仪式，约公元前1275年" loading="lazy">
+        </a>
+        <div class="mural-copy"><span>BRITISH MUSEUM · EA 9901</span><h3>胡内弗亡灵书：称心仪式</h3><p>第十九王朝纸草画。点击图像访问公版来源，点击卡片定位三维神庙。</p></div>
+      </article>
+      <article class="mural-card glyph-card" data-cam="sphinx" tabindex="0">
+        <a class="glyph-visual" href="https://github.com/rozek/hieroglyphic-alphabet" target="_blank" rel="noreferrer" aria-label="查看象形字视觉资产来源">
+          <img src="/assets/hieroglyphs/K.svg" alt="古埃及眼形象形符号">
+          <img src="/assets/hieroglyphs/H.svg" alt="古埃及绳结象形符号">
+          <img src="/assets/hieroglyphs/R.svg" alt="古埃及口形象形符号">
+        </a>
+        <div class="mural-copy"><span>MIT LICENSED GLYPH SET</span><h3>象形文字索引</h3><p>来自 GitHub 的可缩放 SVG。与狮身人面像视角联动。</p></div>
+      </article>
     </div>
-    <button class="btn ghost" id="reset" type="button" title="重置视角" aria-label="重置视角">⟳</button>
-  </div>
-</div>
-
-<aside class="panel" id="panel" aria-live="polite">
-  <button class="close" id="pclose" type="button" aria-label="关闭景点卡片">✕</button>
-  <span class="tag" id="ptag">景点</span>
-  <h2 id="ptitle"></h2>
-  <div class="sub" id="psub"></div>
-  <p id="pdesc"></p>
+  </section>
+  <section class="archive-section" aria-labelledby="sites-title">
+    <div class="section-head"><p>02 / LINKED MONUMENTS</p><h2 id="sites-title">空间地标</h2></div>
+    <div class="site-list">
+      <button data-cam="khufu" data-close-archive type="button"><span>01</span><b>胡夫金字塔</b><small>146.6 M · 4TH DYNASTY</small><i>↗</i></button>
+      <button data-cam="sphinx" data-close-archive type="button"><span>02</span><b>狮身人面像</b><small>LIMESTONE · EAST AXIS</small><i>↗</i></button>
+      <button data-cam="temple" data-close-archive type="button"><span>03</span><b>河谷神庙</b><small>PROCESSIONAL COMPLEX</small><i>↗</i></button>
+      <button data-cam="overview" data-close-archive type="button"><span>04</span><b>吉萨高原</b><small>FULL SPATIAL INDEX</small><i>↗</i></button>
+    </div>
+  </section>
+  <section class="archive-section source-section">
+    <div><p class="kicker">03 / SOURCES</p><h2>开放资产与许可</h2></div>
+    <div class="source-links">
+      <a href="https://commons.wikimedia.org/wiki/File:BD_Hunefer.jpg" target="_blank" rel="noreferrer">Hunefer Papyrus · Public Domain <span>↗</span></a>
+      <a href="https://github.com/rozek/hieroglyphic-alphabet" target="_blank" rel="noreferrer">Hieroglyphic Alphabet · MIT <span>↗</span></a>
+      <a href="https://github.com/google/fonts/tree/main/ofl/orbitron" target="_blank" rel="noreferrer">Orbitron · SIL OFL 1.1 <span>↗</span></a>
+      <a href="https://github.com/okcoy5-a11y/okcoy4" target="_blank" rel="noreferrer">KHEPRI Source · GitHub <span>↗</span></a>
+    </div>
+  </section>
+</main>
+<nav class="scene-dock" aria-label="场景导航">
+  <button data-cam="overview" class="active" type="button"><span>⌾</span><b>全景</b></button>
+  <button data-cam="khufu" type="button"><span>△</span><b>胡夫</b></button>
+  <button data-cam="sphinx" type="button"><span>𓂀</span><b>人面像</b></button>
+  <button data-cam="temple" type="button"><span>Ⅱ</span><b>神庙</b></button>
+</nav>
+<button id="timeButton" class="time-button" type="button" aria-label="切换光照时间"><span id="timeStatus">SUNSET</span><i></i></button>
+<div class="panel" id="panel" role="dialog" aria-modal="false" aria-labelledby="ptitle">
+  <button class="close" id="pclose" type="button" aria-label="关闭详情">×</button>
+  <span class="tag" id="ptag"></span><h2 id="ptitle"></h2><p class="sub" id="psub"></p><p id="ptext"></p>
   <div class="meta" id="pmeta"></div>
-</aside>
-
-<div class="hint" id="hint">
-  <div class="card">
-    <h1>吉萨金字塔群 · 3D</h1>
-    <div class="fade">Egypt Interactive Giza Plateau</div>
-    <div class="rows">
-      单指拖动 <b>旋转</b> · 双指 <b>缩放 / 平移</b><br>
-      点击任意建筑查看 <b>考古介绍</b><br>
-      底部切换 <b>狮身人面像近景</b> 与 <b>绯红日落光照</b>
-    </div>
-    <button class="enter" id="enter" type="button">进入场景</button>
-  </div>
+  <div class="panel-links"><button id="panelArchive" type="button">打开平面档案</button><a href="https://github.com/okcoy5-a11y/okcoy4" target="_blank" rel="noreferrer">查看代码 ↗</a></div>
 </div>
-
+<div class="hint" id="hint">
+  <div class="hint-card"><span class="hint-glyph">𓂀</span><p>KHEPRI SPATIAL ARCHIVE</p><h2>一指旋转 · 双指缩放<br>点击地标进入档案</h2><button class="enter" id="enter" type="button">开始探索</button></div>
+</div>
 <script type="module" src="./src/main.js"></script>
+<script>
+const archive=document.getElementById('archive'),toggle=document.getElementById('modeToggle'),label=document.getElementById('modeLabel');
+function setArchive(open){document.body.classList.toggle('archive-open',open);toggle.setAttribute('aria-expanded',String(open));archive.setAttribute('aria-hidden',String(!open));label.textContent=open?'SCENE':'ARCHIVE'}
+toggle.addEventListener('click',()=>setArchive(!document.body.classList.contains('archive-open')));
+document.querySelectorAll('[data-close-archive]').forEach(el=>el.addEventListener('click',()=>setArchive(false)));
+document.getElementById('panelArchive').addEventListener('click',()=>{document.getElementById('pclose').click();setArchive(true)});
+document.querySelectorAll('.mural-card[data-cam]').forEach(card=>card.addEventListener('keydown',e=>{if(e.key==='Enter'){card.querySelector('[data-cam]')?.click();}}));
+</script>
 </body>
 </html>
