@@ -1,52 +1,74 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#0a0e1a">
+<meta name="theme-color" content="#0c0a08">
 <title>Egypt 3D — 吉萨金字塔群</title>
-<link rel="stylesheet" href="/src/style.css">
+<link rel="icon" href="data:,">
+<style>
+@font-face {
+  font-family: "SourceCodeProLocal";
+  src: url("./fonts/SourceCodePro-Medium.ttf.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+<link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
-<div id="loading" class="loading">正在建造金字塔…</div>
+<div id="loading" class="loading">正在建造吉萨高原…</div>
 <div id="app"></div>
 
-<div class="topbar">
-  <div class="brand">EGYPT<span>·</span>GIZA</div>
-  <div class="clock" id="clock">12:00 正午</div>
-</div>
-
-<div class="dock">
-  <button class="btn" id="play" title="昼夜自动循环">▶</button>
-  <div class="slide-wrap">
-    <label>时间 · 拖动调节昼夜</label>
-    <input type="range" id="time" min="0" max="24" step="0.1" value="12">
+<header class="topbar">
+  <div class="brand">EGYPT <span>·</span> GIZA</div>
+  <div class="top-actions">
+    <div class="clock" id="clock">18:15 绯红日落</div>
+    <button class="dock-toggle" id="toggleDock" type="button" title="收起/展开控制栏" aria-expanded="true">隐藏面板</button>
   </div>
-  <button class="btn ghost" id="reset" title="重置视角">⟳</button>
+</header>
+
+<div class="dock" id="dock">
+  <div class="dock-row dock-presets" aria-label="快捷视角与光照">
+    <button class="chip-btn" data-cam="overview" type="button">全景</button>
+    <button class="chip-btn" data-cam="sphinx" type="button">狮身人面像</button>
+    <button class="chip-btn" data-cam="khufu" type="button">胡夫</button>
+    <button class="chip-btn" data-cam="temple" type="button">神庙</button>
+    <button class="chip-btn accent" id="sunsetPreset" type="button">绯红日落</button>
+  </div>
+  <div class="dock-row dock-controls">
+    <button class="btn" id="play" type="button" title="昼夜自动循环" aria-label="昼夜自动循环">▶</button>
+    <div class="slide-wrap">
+      <label for="time">时间 · 拖动调节昼夜</label>
+      <input type="range" id="time" min="0" max="24" step="0.05" value="18.25">
+    </div>
+    <button class="btn ghost" id="reset" type="button" title="重置视角" aria-label="重置视角">⟳</button>
+  </div>
 </div>
 
-<div class="panel" id="panel">
-  <button class="close" id="pclose">✕</button>
+<aside class="panel" id="panel" aria-live="polite">
+  <button class="close" id="pclose" type="button" aria-label="关闭景点卡片">✕</button>
   <span class="tag" id="ptag">景点</span>
   <h2 id="ptitle"></h2>
   <div class="sub" id="psub"></div>
   <p id="pdesc"></p>
   <div class="meta" id="pmeta"></div>
-</div>
+</aside>
 
 <div class="hint" id="hint">
   <div class="card">
     <h1>吉萨金字塔群 · 3D</h1>
-    <div class="fade">Egypt Interactive Scene</div>
+    <div class="fade">Egypt Interactive Giza Plateau</div>
     <div class="rows">
       单指拖动 <b>旋转</b> · 双指 <b>缩放 / 平移</b><br>
-      点击任意建筑查看 <b>景点介绍</b><br>
-      底部滑块控制 <b>昼夜与日落光照</b>
+      点击任意建筑查看 <b>考古介绍</b><br>
+      底部切换 <b>狮身人面像近景</b> 与 <b>绯红日落光照</b>
     </div>
-    <button class="enter" id="enter">进入场景</button>
+    <button class="enter" id="enter" type="button">进入场景</button>
   </div>
 </div>
 
-<script type="module" src="/src/main.js"></script>
+<script type="module" src="./src/main.js"></script>
 </body>
 </html>
